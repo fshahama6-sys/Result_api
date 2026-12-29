@@ -67,7 +67,7 @@ CREATE TABLE `students` (
   KEY `fk_students_module` (`module_code`),
   CONSTRAINT `fk_students_module` FOREIGN KEY (`module_code`) REFERENCES `modules` (`code`),
   CONSTRAINT `chk_students_marks` CHECK (`marks` <= 100)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -93,4 +93,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-29 23:09:57
+-- Dump completed on 2026-12-29 23:14:52

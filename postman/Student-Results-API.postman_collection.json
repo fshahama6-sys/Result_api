@@ -1,0 +1,372 @@
+{
+  "info": {
+    "name": "Student Results API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Exact 13 requests from Lab Sheet 07 page 14. Run once, in order, against the original three-student baseline. This collection writes test data. Do not reset an existing database just to rerun it."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "kavinId",
+      "value": ""
+    },
+    {
+      "key": "tharinduId",
+      "value": ""
+    },
+    {
+      "key": "zeroId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 List original students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Original three students and grades', () => pm.expect(data.map(({name,marks,grade})=>({name,marks,grade}))).to.eql([{name:'Nimali',marks:78,grade:'A'},{name:'Kavin',marks:64,grade:'B'},{name:'Fathima',marks:91,grade:'A+'}]));",
+              "pm.collectionVariables.set('kavinId', data.find(s=>s.name==='Kavin').id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Minimum marks 70",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students?minMarks=70"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Nimali and Fathima only',()=>pm.expect(data.map(s=>s.name)).to.eql(['Nimali','Fathima']));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Original summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/summary"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Seed summary',()=>pm.expect(data).to.eql({count:3,average:77.7,highest:91,passed:3}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Kavin by actual id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/{{kavinId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Kavin grade B',()=>{pm.expect(data.name).to.eql('Kavin');pm.expect(data.grade).to.eql('B');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Missing id 99",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/99"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "pm.test('Missing student',()=>pm.expect(data.error).to.eql('Student not found'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Create Tharindu 35",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Tharindu\",\"marks\":35}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "pm.test('New id and D+',()=>{pm.expect(data.id).to.be.a('number');pm.expect(data.name).to.eql('Tharindu');pm.expect(data.marks).to.eql(35);pm.expect(data.grade).to.eql('D+');});",
+              "pm.collectionVariables.set('tharinduId', data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Empty name and 150 marks",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"  \",\"marks\":150}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "const data = pm.response.json();",
+              "pm.test('Both validation errors',()=>pm.expect(data.errors).to.eql(['Name is required.','Marks must be between 0 and 100.']));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Empty object",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "const data = pm.response.json();",
+              "pm.test('Required values',()=>pm.expect(data.errors).to.eql(['Name is required.','Marks must be a number.']));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Zero is valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Zero\",\"marks\":0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "pm.test('Zero grade E',()=>{pm.expect(data.name).to.eql('Zero');pm.expect(data.marks).to.eql(0);pm.expect(data.grade).to.eql('E');});",
+              "pm.collectionVariables.set('zeroId', data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Delete Zero",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/{{zeroId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('No response body',()=>pm.expect(pm.response.text()).to.eql(''));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Delete Zero again",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/{{zeroId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "pm.test('Missing student',()=>pm.expect(data.error).to.eql('Student not found'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Summary after additions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/summary"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Four-student summary',()=>pm.expect(data).to.eql({count:4,average:67,highest:91,passed:3}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{ bad json",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "const data = pm.response.json();",
+              "pm.test('JSON error',()=>pm.expect(data.error).to.match(/json/i));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

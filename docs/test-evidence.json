@@ -1,0 +1,215 @@
+{
+  "collection": {
+    "at": "2026-12-29T17:33:10.121Z",
+    "variables": {
+      "baseUrl": "http://localhost:3000",
+      "kavinId": 2,
+      "tharinduId": 12,
+      "zeroId": 13
+    },
+    "events": [
+      {
+        "test": "01 List original students",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "test": "02 Minimum marks 70",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "test": "03 Original summary",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "test": "04 Kavin by actual id",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "test": "05 Missing id 99",
+        "status": 404,
+        "result": "PASS"
+      },
+      {
+        "test": "06 Create Tharindu 35",
+        "status": 201,
+        "result": "PASS"
+      },
+      {
+        "test": "07 Empty name and 150 marks",
+        "status": 400,
+        "result": "PASS"
+      },
+      {
+        "test": "08 Empty object",
+        "status": 400,
+        "result": "PASS"
+      },
+      {
+        "test": "09 Zero is valid",
+        "status": 201,
+        "result": "PASS"
+      },
+      {
+        "test": "10 Delete Zero",
+        "status": 204,
+        "result": "PASS"
+      },
+      {
+        "test": "11 Delete Zero again",
+        "status": 404,
+        "result": "PASS"
+      },
+      {
+        "test": "12 Summary after additions",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "test": "13 Malformed JSON",
+        "status": 400,
+        "result": "PASS"
+      }
+    ]
+  },
+  "fullStack": {
+    "at": "2026-12-29T17:44:42.723Z",
+    "mode": "Real frontend JS with lightweight DOM adapter + live HTTP + MariaDB; no browser rendering",
+    "results": [
+      {
+        "name": "Task 6 direct database edit",
+        "result": "PASS",
+        "detail": "Tharindu id 12, created_at 2026-12-29T17:33:10.000Z, marks 45, API grade C"
+      },
+      {
+        "name": "Full-stack 1",
+        "result": "PASS",
+        "detail": "Real frontend script loaded database students and summary via fetch"
+      },
+      {
+        "name": "Full-stack 2",
+        "result": "PASS",
+        "detail": "Dilani 88 added by frontend; success class ok; database row exists"
+      },
+      {
+        "name": "Full-stack 3",
+        "result": "PASS",
+        "detail": "Direct database edit to 95 displayed with A+"
+      },
+      {
+        "name": "Full-stack 4 / Task 6 persistence",
+        "result": "PASS",
+        "detail": "Stopped/restarted Node; all rows unchanged"
+      },
+      {
+        "name": "Full-stack 5",
+        "result": "PASS",
+        "detail": "Empty name rejected; no row added"
+      },
+      {
+        "name": "Full-stack 6",
+        "result": "PASS",
+        "detail": "Big 150 rejected and server error shown"
+      },
+      {
+        "name": "Full-stack 7",
+        "result": "PASS",
+        "detail": "Name inserted as literal textContent, no HTML child elements"
+      },
+      {
+        "name": "Update frontend challenge",
+        "result": "PASS",
+        "detail": "Edit click → form → PUT → grade A; database marks 75"
+      },
+      {
+        "name": "Full-stack 8",
+        "result": "PASS",
+        "detail": "Both test fixtures removed through frontend and absent in database"
+      },
+      {
+        "name": "Full-stack 9 / Task 6 outage",
+        "result": "PASS",
+        "detail": "Actual database stopped; API 500; frontend load error"
+      },
+      {
+        "name": "Startup failure",
+        "result": "PASS",
+        "detail": "Database unavailable → server exits with code 1"
+      },
+      {
+        "name": "Database recovery",
+        "result": "PASS",
+        "detail": "MariaDB restarted with original configuration; API responds 200"
+      }
+    ],
+    "serverLog": "Connected to icst_results (10.11.20-MariaDB)\nServer running at http://localhost:3000\nConnected to icst_results (10.11.20-MariaDB)\nServer running at http://localhost:3000\nRequest failed: ECONNREFUSED\nRequest failed: ECONNREFUSED\nRequest failed: ECONNREFUSED\n"
+  },
+  "setup": {
+    "at": "2026-12-29T17:44:50.809Z",
+    "privileges": {
+      "database": "icst_results",
+      "allowed": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "global": [
+        "USAGE"
+      ],
+      "roles": 0,
+      "result": "PASS"
+    },
+    "students": [
+      {
+        "id": 1,
+        "name": "Nimali",
+        "marks": 78,
+        "created_at": "2026-12-29T16:45:09.000Z"
+      },
+      {
+        "id": 2,
+        "name": "Kavin",
+        "marks": 64,
+        "created_at": "2026-12-29T16:45:09.000Z"
+      },
+      {
+        "id": 3,
+        "name": "Fathima",
+        "marks": 91,
+        "created_at": "2026-12-29T16:45:09.000Z"
+      },
+      {
+        "id": 12,
+        "name": "Tharindu",
+        "marks": 45,
+        "created_at": "2026-12-29T17:33:10.000Z"
+      }
+    ],
+    "summary": {
+      "count": 4,
+      "average": "69.5",
+      "highest": 91,
+      "passed": "4"
+    },
+    "wrongPasswordStartup": "PASS: exits with code 1; no credential output",
+    "export": {
+      "file": "database/icst_results.sql",
+      "bytes": 3496,
+      "result": "PASS: schema, keys, data and database selection present; no DROP statements or account credentials; no restore executed"
+    }
+  },
+  "additional": {
+    "grading": "All integer marks 0 through 100 passed",
+    "repeatableTests": "2 tests passed, zero failed",
+    "unsafeSearch": "Isolated loopback route: Nimali one row, supplied injection all rows, OBrien parse failure; final safe search passed",
+    "limitations": [
+      "No rendering-browser execution: browser/native host unavailable",
+      "No desktop Postman UI execution; exact collection scripts run by Node harness",
+      "No restore into existing database performed"
+    ]
+  }
+}
