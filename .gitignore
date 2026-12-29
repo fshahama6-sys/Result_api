@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.pdf
+test-results/
+.postman/
+postman/globals/
