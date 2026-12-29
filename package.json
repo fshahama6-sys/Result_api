@@ -1,0 +1,21 @@
+{
+  "name": "results-api-mysql",
+  "version": "1.0.0",
+  "description": "ICST Lab Sheet 07 Student Results Management System",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --env-file=.env --test --test-skip-pattern=Exact tests/project.test.js",
+    "dev": "node --env-file=.env --watch server.js",
+    "start": "node --env-file=.env server.js",
+    "test:lab": "node --env-file=.env --test tests/project.test.js",
+    "test:fullstack": "node --env-file=.env --test tests/full-stack.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
+  }
+}
