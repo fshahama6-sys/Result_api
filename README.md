@@ -17,38 +17,38 @@ Project root: `C:\Users\Administrator\Desktop\results-api-mysql`. XAMPP: `C:\xam
 
 See [lab checklist](docs/lab-checklist.md), [test evidence](docs/test-evidence.json), and [learning notes](docs/learning-notes.md).
 
-## Run the existing project (PowerShell / Tanglish)
+## Run the existing project (PowerShell)
 
-1. Windows Start-la **XAMPP Control Panel** open pannunga, or `C:\xampp_new\xampp-control.exe` double-click pannunga. Apache and MySQL running-a irukkanum. Already running-na second instance start panna vendam.
-2. VS Code-la **File → Open Folder** → project folder choose pannunga. **Terminal → New Terminal** click pannunga.
-3. Terminal correct folder-la illa-na:
+1. Open **XAMPP Control Panel** from the Windows Start menu, or double-click `C:\xampp_new\xampp-control.exe`. Ensure that Apache and MySQL are running. Do not start a second instance if these services are already running.
+2. In VS Code, select **File → Open Folder** and choose the project folder. Then select **Terminal → New Terminal**.
+3. If the terminal is not already in the project folder, run:
 
    ```powershell
    Set-Location 'C:\Users\Administrator\Desktop\results-api-mysql'
    ```
 
-   Idhu terminal working folder-ai project-ku change pannum.
+   This command changes the terminal's working directory to the project folder.
 
-4. Dependencies already installed. New checkout-la mattum:
+4. Dependencies are already installed in the current workspace. For a new checkout only, run:
 
    ```powershell
    npm.cmd ci
    ```
 
-   Lockfile-la irukkura exact versions install pannum; extra dependency add pannadhu.
+   This command installs the exact dependency versions recorded in the lockfile without adding additional dependencies.
 
-5. `.env` already local-ah configured. Adhai chat/screenshot/GitHub-la share panna vendam. New checkout-la `.env.example` copy panni own local credentials configure pannanum.
+5. `.env` is already configured locally. Do not share its contents in chat, screenshots or GitHub. For a new checkout, copy `.env.example` to `.env` and configure your own local database credentials.
 6. Start:
 
    ```powershell
    npm.cmd run dev
    ```
 
-   Node `.env` load pannum; file changes-ku restart pannum. `dotenv`/`nodemon` thevai illa. Port 3000 already running-na existing terminal-la Ctrl+C press pannittu start pannunga.
-7. Browser address bar-la `http://localhost:3000` type panni Enter press pannunga. Name/marks enter → **Add student**. Existing row-la **Edit** → values change → **Save changes**; **Cancel edit** editing-ai cancel pannum. **Remove** selected row-ai delete pannum.
-8. phpMyAdmin-ku `http://localhost/phpmyadmin/` → **icst_results → students → Browse**. API changes database-la irukka verify pannalaam.
+   Node loads `.env` and restarts the server when files change. `dotenv`/`nodemon` are not required. If the application is already using port 3000, press Ctrl+C in its existing terminal before starting it again.
+7. Enter `http://localhost:3000` in the browser's address bar and press Enter. Enter a name and marks, then select **Add student**. To update an existing row, select **Edit**, change the values and select **Save changes**. **Cancel edit** cancels editing, while **Remove** deletes the selected row.
+8. Open `http://localhost/phpmyadmin/` and select **icst_results → students → Browse**. Use this view to verify that changes made through the API are reflected in the database.
 
-PowerShell execution policy change panna thevai illa: `npm.cmd` use pannunga.
+There is no need to change the PowerShell execution policy; use `npm.cmd` instead.
 
 ## Files and responsibilities
 
@@ -122,17 +122,17 @@ Checks the app account has only four schema privileges and no extra global/table
 
 Ignored `test-results/` contains detailed local machine-readable runs. Committed `docs/test-evidence.json` contains a snapshot without credentials.
 
-## Postman clicks
+## Postman instructions
 
-Postman-la **Import → Files** → `postman/Student-Results-API.postman_collection.json` choose pannunga. Collection name **Student Results API**. `baseUrl` = `http://localhost:3000`. Collection saves actual Kavin/Tharindu/Zero IDs automatically.
+In Postman, select **Import → Files** and choose `postman/Student-Results-API.postman_collection.json`. The collection is named **Student Results API**, and `baseUrl` is set to `http://localhost:3000`. The collection automatically saves the actual IDs assigned to Kavin, Tharindu and Zero.
 
-The 13 requests must run in order on the original baseline. Existing completed database-ai reset panna vendam. Current data-ku read requests manually inspect pannalaam; seed-summary assertions naturally differ after Task 6. Desktop Postman UI execution/screenshots remain a manual review item; automated execution of those exact scripts is already recorded.
+The 13 requests must run in order against the original baseline. Do not reset the existing database after completing the lab tasks. Read requests can be inspected manually against the current data; the seed-summary assertions will naturally differ after Task 6. Execution through the desktop Postman interface and screenshots remain manual review items; automated execution of the exact collection scripts has already been recorded.
 
 ## Database files / importing on a separate clean installation
 
 This workspace's database already exists. **Do not rerun 01/02 here.**
 
-For a new clean target, either import the final export OR run schema then original seeds; both together run panna duplicate errors varum. phpMyAdmin **Server → Import → Choose File → database/icst_results.sql → Go** imports the final four-student state into a target without `icst_results`. Export intentionally contains no DROP statements, user accounts or passwords. A restore/import was not executed against the current database.
+For a new, clean installation, either import the final export or run the schema script followed by the original seed script. Performing both procedures will cause duplicate-object or duplicate-record errors. In phpMyAdmin, **Server → Import → Choose File → database/icst_results.sql → Go** imports the final four-student state into an installation where `icst_results` does not already exist. The export intentionally contains no DROP statements, user accounts or passwords. No restore or import was performed against the current database.
 
 For a fresh target user, `database/03-user.sql` is a placeholder template. Configure a new local password privately; never commit the real value. `tools/setup-user.mjs` can generate one on the lab's default local-root installation, but refuses to replace an existing account or `.env`; do not rerun it here.
 
@@ -153,19 +153,19 @@ First command links the local repository; second uploads commits. Replace the an
 
 ## Commands used during implementation
 
-| Command | Tanglish explanation |
+| Command | Explanation |
 |---|---|
-| `Get-ChildItem`, `rg --files` | Existing files/instructions inspect pannom; user files preserve pannom |
-| `mysql.exe ... SELECT / SHOW CREATE TABLE` | Existing schema/data read-only verify pannom |
-| `npm.cmd init -y` | package.json initialize pannom |
-| `npm.cmd pkg set type=module` | import/export enable pannom |
-| `npm.cmd install express mysql2` | Required two packages install pannom; audit reported 0 vulnerabilities |
-| `npm.cmd pkg set ...` | dev/start/test scripts and metadata configure pannom |
-| `git init` | Local repository initialize pannom |
-| `node tools/setup-user.mjs` | Random password private-ah generate; least-privilege user + ignored .env create pannom |
-| `node tools/create-postman.mjs` | Exact lab collection generate pannom |
-| `npm.cmd test` / `npm.cmd run test:fullstack` | Automated assertions execute pannom; details above |
-| `mysqldump.exe ... --single-transaction --skip-add-drop-table --databases icst_results` | Consistent schema/data export; existing DB modify pannadhu |
-| `Start-Process ... mysqld.exe ... -WindowStyle Hidden` | Outage test-kku appuram same configuration-la DB service restore pannom |
-| `git check-ignore`, staged secret scan, `git diff --check` | Secret/PDF exclusions and formatting verify pannom |
-| `git add`, `git commit`, `git branch -M main` | Only selected project files stage/commit; submission branch prepare pannom |
+| `Get-ChildItem`, `rg --files` | Inspected existing files and instructions while preserving user files |
+| `mysql.exe ... SELECT / SHOW CREATE TABLE` | Verified the existing schema and data using read-only queries |
+| `npm.cmd init -y` | Initialised package.json |
+| `npm.cmd pkg set type=module` | Enabled import/export syntax |
+| `npm.cmd install express mysql2` | Installed the two required packages; the audit reported 0 vulnerabilities |
+| `npm.cmd pkg set ...` | Configured development, startup and test scripts, along with project metadata |
+| `git init` | Initialised the local repository |
+| `node tools/setup-user.mjs` | Generated a random password privately and created the least-privilege application user and ignored .env file |
+| `node tools/create-postman.mjs` | Generated the collection containing the exact lab requests |
+| `npm.cmd test` / `npm.cmd run test:fullstack` | Executed automated assertions, as described above |
+| `mysqldump.exe ... --single-transaction --skip-add-drop-table --databases icst_results` | Exported a consistent schema and data snapshot without modifying the existing database |
+| `Start-Process ... mysqld.exe ... -WindowStyle Hidden` | Restored the database service after the outage test using the same configuration |
+| `git check-ignore`, staged secret scan, `git diff --check` | Verified secret and PDF exclusions and checked formatting |
+| `git add`, `git commit`, `git branch -M main` | Staged and committed only selected project files and prepared the submission branch |
